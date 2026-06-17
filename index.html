@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Desafio dos Dados - Dashboard</title>
+</head>
+<body> 
+    <header>
+        <h1>Dashboard</h1>
+        <div class="ancoras">
+            <a href="#tabelas">Tabelas</a>
+            <a href="#indicadoresAtraso">Atrasos</a>
+            <a href="#graficos">Graficos</a>
+        </div>
+    </header>
+    
+    <br>
+
+    <main>
+        <div class="cards">
+            <label for="filtroRegiao">Filtrar por Região</label>
+            <select name="filtroRegiao" id="filtroRegiao">
+                <option value="todos">Todos</option>
+                <option value="sudeste">Sudeste</option>
+                <option value="sul">Sul</option>
+                <option value="nordeste">Nordeste</option>
+                <option value="norte">Norte</option>
+                <option value="centro-oeste">Centro-Oeste</option>
+            </select>
+        </div>
+        <br>
+        <h2>Informações Logísticas</h2>
+
+        <br>
+
+        <section id="tabelas">
+            <div class="cards scroll">
+                <table id="tabelaInformacoesLogistica">
+                    <tr>
+                        <th>ID</th>
+                        <th>Transportadora</th>
+                        <th>Região</th>
+                        <th>Prazo Dias</th>
+                        <th>Dias Reais</th>
+                        <th>Status</th>
+                    </tr>
+
+                    <tr>
+                        <td>301</td>
+                        <td>RotaMax</td>
+                        <td>Sudeste</td>
+                        <td class="prazo">3</td>
+                        <td class="diasReais">7</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>302</td>
+                        <td>ViaCargo</td>
+                        <td>Sul</td>
+                        <td class="prazo">5</td>
+                        <td class="diasReais">5</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>303</td>
+                        <td>FlashLog</td>
+                        <td>Nordeste</td>
+                        <td class="prazo">4</td>
+                        <td class="diasReais">9</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>304</td>
+                        <td>RotaMax</td>
+                        <td>Norte</td>
+                        <td class="prazo">6</td>
+                        <td class="diasReais">4</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>305</td>
+                        <td>ViaCargo</td>
+                        <td>Centro-Oeste</td>
+                        <td class="prazo">2</td>
+                        <td class="diasReais">6</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>306</td>
+                        <td>FlashLog</td>
+                        <td>Sul</td>
+                        <td class="prazo">5</td>
+                        <td class="diasReais">12</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>307</td>
+                        <td>RotaMax</td>
+                        <td>Sul</td>
+                        <td class="prazo">6</td>
+                        <td class="diasReais">9</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>308</td>
+                        <td>ViaCargo</td>
+                        <td>Sudeste</td>
+                        <td class="prazo">3</td>
+                        <td class="diasReais">4</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>309</td>
+                        <td>FlashLog</td>
+                        <td>Norte</td>
+                        <td class="prazo">5</td>
+                        <td class="diasReais">5</td>
+                        <td class="status"></td>
+                    </tr>
+
+                    <tr>
+                        <td>310</td>
+                        <td>ViaCargo</td>
+                        <td>Nordeste</td>
+                        <td class="prazo">4</td>
+                        <td class="diasReais">8</td>
+                        <td class="status"></td>
+                    </tr>
+                </table>
+            </div>
+            <br>
+                <h2>Entregas Atrasadas</h2>
+            <br>    
+            <div class="listaAtrasadas cards scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Transportadora</th>
+                            <th>Região</th>
+                            <th>Dias de Atraso</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="corpoAtrasadas">
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <br>
+
+        <!-- Cards -->
+
+        <section id="indicadoresAtraso">
+            <div class="cards">
+                <div class="indicadoresDeAtraso">
+                    <h3>Total de entregas:</h3>
+                    <h3 class="totalEntregas"></h3>
+                </div>
+
+                <div class="atrasadas">
+                    <h3>Atrasadas:</h3>
+                    <h3 class="atrasos"></h3>
+                </div>
+
+                <div class="porcentagemAtraso">
+                    <h3>% de Atraso:</h3>
+                    <h3 class="porcentagemDeAtraso"></h3>
+                </div>
+            </div>
+        </section>
+        <br>
+
+    </main>
+
+        <section id="graficos">
+            <div class="cards cardGrafico scroll">
+                <canvas id="grafico"></canvas>
+            </div>
+
+            <div class="cards cardGrafico scroll">
+                <canvas id="graficoRegioes"></canvas>
+            </div>
+        </section>
+
+        <div class="cards alerta">
+            <h2>MAIOR PROBLEMA</h2>
+            <p class="maiorProblema"></p>
+        </div>
+
+    <footer>
+        <h4>Odisséia - Todos os direitos reservados</h4>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
